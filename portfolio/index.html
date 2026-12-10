@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>命价 — 个人游戏作品集</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #f2f0ea;
+      --ink: #22211e;
+      --muted: #66635b;
+      --border: #e4e1d8;
+      --accent: #8a4326;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.75;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .site-title {
+      font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .site-title:hover { text-decoration: none; }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); }
+
+    .hero {
+      padding: 52px 0 40px;
+    }
+    .meta-tag {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+      font-size: 32px;
+      line-height: 1.35;
+      margin: 0 0 18px;
+      font-weight: 700;
+    }
+    .lead {
+      font-size: 16.5px;
+      color: #3a3833;
+      margin: 0 0 28px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: 500;
+      transition: background 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: #3d3b36;
+      text-decoration: none;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid #c9c5b9;
+    }
+    .btn-secondary:hover {
+      background: var(--surface);
+      text-decoration: none;
+    }
+
+    figure { margin: 0; }
+    .hero-media {
+      width: 100%;
+      display: block;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: #1a1816;
+    }
+    figcaption {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    section {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+    }
+    h2 {
+      font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+      font-size: 22px;
+      margin: 0 0 8px;
+    }
+    .section-desc {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin: 0 0 24px;
+    }
+
+    .loop-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+    @media (max-width: 640px) {
+      .loop-list { grid-template-columns: 1fr; }
+    }
+    .loop-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 16px 18px;
+    }
+    .loop-num {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .loop-card h3 {
+      font-size: 15.5px;
+      margin: 0 0 6px;
+    }
+    .loop-card p {
+      font-size: 13.5px;
+      color: #4a4842;
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px 24px;
+    }
+    @media (max-width: 600px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+    .shot-item img {
+      width: 100%;
+      display: block;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      background: #1a1816;
+    }
+    .pixel-art {
+      image-rendering: pixelated;
+    }
+    .shot-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      margin: 0 0 4px;
+    }
+    .shot-desc {
+      font-size: 13.5px;
+      color: #4a4842;
+      margin: 0;
+    }
+
+    .event-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+    }
+    @media (max-width: 680px) {
+      .event-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    .event-mini {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 8px;
+    }
+    .event-mini img {
+      width: 100%;
+      display: block;
+      border-radius: 2px;
+      image-rendering: pixelated;
+      margin-bottom: 8px;
+      background: #1a1816;
+    }
+    .event-mini-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin: 0 0 2px;
+    }
+    .event-mini-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .note-box {
+      background: var(--surface);
+      padding: 18px 22px;
+      border-radius: 4px;
+      font-size: 14.5px;
+      color: #42403a;
+    }
+    .note-box p { margin: 0 0 8px; }
+    .note-box p:last-child { margin: 0; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 48px;
+      font-size: 13.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap nav">
+      <a href="index.html" class="site-title">命价</a>
+      <div class="nav-links">
+        <a href="../index.html">开始试玩</a>
+        <a href="case.html">设计笔记</a>
+        <a href="https://github.com/wzx1506016922" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="meta-tag">个人玩法原型 · 资源管理 / 日常模拟 · 2026</div>
+      <h1>命价</h1>
+      <p class="lead">
+        一个以日本留学打工日常为背景的一周生存小游戏。在七天时间里，玩家要在寿司店排班、配盘、接代购、处理突发事件和赶末班车之间做取舍——把时间和体力换成现金，同时尽量保住自己的精神状态和尊严。
+      </p>
+      <div class="actions">
+        <a href="../index.html" class="btn btn-primary">打开网页直接试玩 →</a>
+        <a href="case.html" class="btn btn-secondary">阅读设计笔记</a>
+      </div>
+
+      <figure>
+        <video controls preload="metadata" poster="assets/demo-poster.jpg" class="hero-media">
+          <source src="demo.mp4" type="video/mp4" />
+          你的浏览器不支持视频播放，<a href="demo.mp4">点此下载 MP4</a>。
+        </video>
+        <figcaption>65 秒实机录像：包含寿司店配盘、放学/下班事件选卡、自己跑代购和赶末班车的完整片段（无声实录）。</figcaption>
+      </figure>
+    </div>
+
+    <section id="gameplay">
+      <h2>核心玩法循环</h2>
+      <p class="section-desc">整局游戏只有一周（7 天），围绕「现金、体力、尊严、时间」四项状态展开。</p>
+
+      <div class="loop-list">
+        <div class="loop-card">
+          <div class="loop-num">01 / 排班与配盘</div>
+          <h3>打工换现金</h3>
+          <p>决定今晚去不去寿司店站班。进店后需要在 90 秒内按订单配盘，赚取稳定时薪。</p>
+        </div>
+        <div class="loop-card">
+          <div class="loop-num">02 / 事件卡与代购</div>
+          <h3>日常突发与副业</h3>
+          <p>放学和下班前后会触发三选一事件卡；接代购时可以选择自己打音游跑单，或者抽成 25% 派给学妹。</p>
+        </div>
+        <div class="loop-card">
+          <div class="loop-num">03 / 末班车与结算</div>
+          <h3>一周结局判定</h3>
+          <p>加班越晚越容易错过末班车。七天结束后根据各项状态结算对应结局。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="screens">
+      <h2>游戏内画面</h2>
+      <p class="section-desc">以下均为游戏内实机界面与像素场景。</p>
+
+      <div class="gallery-grid">
+        <article class="shot-item">
+          <img src="assets/01-shift.png" alt="17:00 排班界面" />
+          <div class="shot-title">17:00 排班</div>
+          <p class="shot-desc">决定今晚去寿司店打工换钱，还是把傍晚留给自己处理别的事。</p>
+        </article>
+
+        <article class="shot-item">
+          <img src="assets/02-plating.png" alt="寿司店配盘界面" />
+          <div class="shot-title">寿司店配盘</div>
+          <p class="shot-desc">90 秒内连续处理订单，手速和准确度直接决定这班的完成度。</p>
+        </article>
+
+        <article class="shot-item">
+          <img src="assets/03-rhythm.png" alt="自己跑代购界面" />
+          <div class="shot-title">代购 · 自己跑</div>
+          <p class="shot-desc">亲手打节奏音符完成代购单，赚得最多，但很耗体力和精力。</p>
+        </article>
+
+        <article class="shot-item">
+          <img src="assets/04-pass.png" alt="派给学妹代购界面" />
+          <div class="shot-title">代购 · 派给学妹</div>
+          <p class="shot-desc">同样的单子交给学妹自动处理，不用自己操作，但要分出 25% 抽成。</p>
+        </article>
+
+        <article class="shot-item">
+          <img src="assets/06-event.png" alt="班内与日常事件卡" />
+          <div class="shot-title">日常事件卡</div>
+          <p class="shot-desc">各种留学生活里会碰到的琐事，选项按当前是否付得起成本分栏显示。</p>
+        </article>
+
+        <article class="shot-item">
+          <img src="assets/05-trainline.png" alt="22:00 赶末班车界面" />
+          <div class="shot-title">22:00 终电</div>
+          <p class="shot-desc">决定按时走人还是继续延班；延得越久越容易错过末班车。</p>
+        </article>
+
+        <article class="shot-item">
+          <img src="assets/07-street.png" alt="黄昏街头场景" />
+          <div class="shot-title">黄昏街头</div>
+          <p class="shot-desc">放学和下班都会经过的街道，用来衔接一天的不同时段。</p>
+        </article>
+
+        <article class="shot-item">
+          <img src="assets/08-ending.png" alt="一周结局结算界面" />
+          <div class="shot-title">一周结局结算</div>
+          <p class="shot-desc">打完七天进入结算，界面会直接提示距离好结局还差哪一条条件。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="art">
+      <h2>场景与事件卡插画</h2>
+      <p class="section-desc">围绕日本留学生一天里的不同地点与生活琐事绘制的像素场景和事件卡插画。</p>
+
+      <div class="gallery-grid">
+        <article class="shot-item">
+          <img src="assets/home-night.png" onerror="this.onerror=null;this.src='assets/scenes/home-night.png';" alt="出租屋深夜场景" class="pixel-art" />
+          <div class="shot-title">出租屋 · 深夜</div>
+          <p class="shot-desc">打工结束回到单间后的状态结算与睡前事件发生地。</p>
+        </article>
+
+        <article class="shot-item">
+          <img src="assets/sushi-night.png" onerror="this.onerror=null;this.src='assets/scenes/sushi-night.png';" alt="寿司店夜班场景" class="pixel-art" />
+          <div class="shot-title">寿司店 · 夜班</div>
+          <p class="shot-desc">主要现金来源，班内还会穿插店长安排和突发小事件。</p>
+        </article>
+
+        <article class="shot-item">
+          <img src="assets/station-platform-night.png" onerror="this.onerror=null;this.src='assets/scenes/station-platform-night.png';" alt="深夜车站站台场景" class="pixel-art" />
+          <div class="shot-title">车站站台 · 末班车</div>
+          <p class="shot-desc">延班后赶终电的站台，错过就只能一路走回去。</p>
+        </article>
+
+        <article class="shot-item">
+          <img src="assets/classroom-evening.png" onerror="this.onerror=null;this.src='assets/scenes/classroom-evening.png';" alt="黄昏教室场景" class="pixel-art" />
+          <div class="shot-title">教室 · 傍晚</div>
+          <p class="shot-desc">每天下午放学出发的起点，决定傍晚的日程去向。</p>
+        </article>
+      </div>
+
+      <div class="event-strip">
+        <div class="event-mini">
+          <img src="assets/E01.png" onerror="this.onerror=null;this.src='assets/events/E01.png';" alt="百元店除臭盒事件卡" />
+          <div class="event-mini-title">百元店·除臭盒</div>
+          <p class="event-mini-desc">阴雨天鞋柜返潮，顺手买一颗 ¥110 除臭盒。</p>
+        </div>
+        <div class="event-mini">
+          <img src="assets/E02.png" onerror="this.onerror=null;this.src='assets/events/E02.png';" alt="汇率心痛事件卡" />
+          <div class="event-mini-title">汇率心痛</div>
+          <p class="event-mini-desc">深夜刷到 15 元奶茶，下意识折算成 20 分钟工时。</p>
+        </div>
+        <div class="event-mini">
+          <img src="assets/ENC-06.png" onerror="this.onerror=null;this.src='assets/events/ENC-06.png';" alt="超市临期便当事件卡" />
+          <div class="event-mini-title">超市临期便当</div>
+          <p class="event-mini-desc">22:20 半价便当，把今晚和明天的饭塞进同一袋。</p>
+        </div>
+        <div class="event-mini">
+          <img src="assets/W22.png" onerror="this.onerror=null;this.src='assets/events/W22.png';" alt="深夜的家人联络事件卡" />
+          <div class="event-mini-title">深夜的家人联络</div>
+          <p class="event-mini-desc">凌晨收到妈妈提醒下雨收衣服和带伞的消息。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="note-box">
+        <p><strong>关于开发方式：</strong>游戏的题材构思、核心循环、数值预期、事件卡内容与试玩调优均由我主导完成；具体的网页程序代码和数值模拟器脚本借助 AI 工具辅助实现。</p>
+        <p>如果你想看这个项目在数值测试、删改按钮和砍功能时的具体过程，可以点这里看 <a href="case.html">设计笔记 →</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div>王照鑫 · 个人游戏作品集（2026）</div>
+    <div>
+      <a href="case.html">设计笔记</a> ·
+      <a href="https://github.com/wzx1506016922" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="mailto:1506016922@qq.com">1506016922@qq.com</a>
+    </div>
+  </footer>
+
+</body>
+</html>

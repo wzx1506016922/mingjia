@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>设计笔记 · 命价</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #f2f0ea;
+      --ink: #22211e;
+      --muted: #66635b;
+      --border: #e4e1d8;
+      --accent: #8a4326;
+      --accent-soft: #f5ebe6;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.8;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(6px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+    .nav a { color: var(--muted); }
+    .nav a:hover { color: var(--ink); }
+    .nav-right {
+      display: flex;
+      gap: 20px;
+    }
+
+    article {
+      padding: 44px 0 64px;
+    }
+
+    .post-meta {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+      font-size: 30px;
+      line-height: 1.35;
+      margin: 0 0 24px;
+    }
+    h2 {
+      font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+      font-size: 21px;
+      margin: 48px 0 16px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 72px;
+    }
+    h3 {
+      font-size: 16.5px;
+      margin: 28px 0 8px;
+      color: var(--ink);
+    }
+    p {
+      margin: 0 0 16px;
+      color: #33312d;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 0 0 18px;
+      color: #33312d;
+    }
+    li { margin-bottom: 8px; }
+
+    .info-box {
+      background: var(--surface);
+      border-left: 3px solid var(--ink);
+      padding: 16px 20px;
+      margin: 20px 0 24px;
+      font-size: 14.5px;
+      color: #42403a;
+    }
+    .info-box p { margin: 0 0 6px; }
+    .info-box p:last-child { margin: 0; }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      padding: 14px 18px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      margin: 0 0 32px;
+      font-size: 13.5px;
+      background: #fff;
+    }
+    .toc-label {
+      color: var(--muted);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+    .toc a { color: var(--ink); }
+    .toc a:hover { color: var(--accent); }
+
+    figure { margin: 24px 0 28px; }
+    figure img {
+      width: 100%;
+      display: block;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: #1a1816;
+    }
+    .pixel-art {
+      image-rendering: pixelated;
+    }
+    figcaption {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* 双图并排对比 */
+    .fig-pair {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 24px 0 28px;
+    }
+    @media (max-width: 580px) {
+      .fig-pair { grid-template-columns: 1fr; }
+    }
+    .fig-pair figure {
+      margin: 0;
+    }
+
+    /* 事件卡插画四格展示 */
+    .card-art-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 20px 0 26px;
+    }
+    @media (max-width: 540px) {
+      .card-art-grid { grid-template-columns: 1fr; }
+    }
+    .card-art-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px;
+    }
+    .card-art-item.featured {
+      border-color: var(--accent);
+      background: #fffdfb;
+    }
+    .card-art-item img {
+      width: 100%;
+      display: block;
+      border-radius: 2px;
+      image-rendering: pixelated;
+      margin-bottom: 8px;
+      background: #1a1816;
+    }
+    .card-art-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      margin: 0 0 3px;
+    }
+    .card-art-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      font-size: 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    .callout {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding: 14px 18px;
+      margin: 20px 0 24px;
+      font-size: 14.5px;
+      color: #3d2419;
+    }
+
+    .cta-bar {
+      margin-top: 48px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .btn-primary {
+      display: inline-block;
+      padding: 10px 20px;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 4px;
+      font-size: 14.5px;
+    }
+    .btn-primary:hover {
+      background: #3d3b36;
+      text-decoration: none;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 48px;
+      font-size: 13.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap nav">
+      <a href="index.html">← 返回展示页</a>
+      <div class="nav-right">
+        <a href="../index.html">进入试玩</a>
+        <a href="https://github.com/wzx1506016922" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <div class="post-meta">开发与设计笔记 · 2026</div>
+      <h1>《命价》：把留学打工的一周做成资源管理小游戏</h1>
+
+      <div class="info-box">
+        <p><strong>项目性质：</strong>个人玩法原型（网页端直接可玩，单局约 10–15 分钟）</p>
+        <p><strong>分工说明：</strong>游戏题材、核心循环、事件卡内容与卡面修改、数值预期及试玩调优均由我主导；程序实现与数值模拟器脚本借助 AI 辅助完成。</p>
+      </div>
+
+      <nav class="toc" aria-label="目录">
+        <span class="toc-label">目录</span>
+        <a href="#origin">1. 为什么做这个题材</a>
+        <a href="#resources">2. 核心资源冲突</a>
+        <a href="#details">3. 几个花心思的设计</a>
+        <a href="#balance">4. 数值测试与四次改动</a>
+        <a href="#limits">5. 目前的不足</a>
+      </nav>
+
+      <h2 id="origin">一、为什么做这个题材</h2>
+      <p>
+        《命价》的点子来自我在日本留学的真实生活。平时去寿司店打工、偶尔接触代购、每个月算着生活费和房租过日子，时间久了能很明显感觉到这些琐事对精神状态和精力的消耗。
+      </p>
+      <p>
+        这也是我接触 AI 辅助开发后做的第一个完整原型。我一直觉得“活人感”是个挺有意思的话题——虽然游戏玩起来带点疲惫感和压迫感，但这种被生活费和日程推着走的状态，本身就是真实生活的一部分。做角色设定时，我特意把寿司店里的客人画成了变色龙、青蛙、蜥蜴、蛇、乌龟等冷血动物的形象，用来传递异国打工时环境冷漠、人与人之间隔着一层玻璃的疏离感。
+      </p>
+
+      <div class="fig-pair">
+        <figure>
+          <img src="assets/home-night.png" onerror="this.onerror=null;this.src='assets/scenes/home-night.png';" alt="出租屋深夜场景" class="pixel-art" />
+          <figcaption>出租屋深夜：结束一天打工后回到单间，结算剩余时间与状态。</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/sushi-night.png" onerror="this.onerror=null;this.src='assets/scenes/sushi-night.png';" alt="寿司店夜班场景" class="pixel-art" />
+          <figcaption>寿司店夜班：最主要的现金来源，但会持续消耗体力和时间。</figcaption>
+        </figure>
+      </div>
+
+      <h2 id="resources">二、核心资源是怎么互相卡脖子的</h2>
+      <p>
+        开发时最让我头疼的，就是把「现金、体力、尊严、时间（命）、关系/印象」这几项数值的关系理顺。它们彼此之间都有强弱关联，并且都会直接卡到最后的结局：
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>资源</th>
+            <th>在循环里的作用</th>
+            <th>与其他资源的冲突</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>现金</strong></td>
+            <td>交房租、处理日常开销，也能用来“买回”时间和体面</td>
+            <td>想赚现金就得消耗体力、时间和尊严；但手头有钱后，又能反过来用钱省时间、保尊严。</td>
+          </tr>
+          <tr>
+            <td><strong>体力</strong></td>
+            <td>打工换现金的前置成本，也影响部分事件选项的效果</td>
+            <td>透支打工能多赚钱，但体力掉下去会限制后续选项，形成恶性循环。</td>
+          </tr>
+          <tr>
+            <td><strong>尊严</strong></td>
+            <td>卡死“纯省钱流”的关键门槛</td>
+            <td>游戏里其实允许玩家走纯省钱路线，但一直委屈自己会把尊严扣穿，直接进很差的结局。</td>
+          </tr>
+          <tr>
+            <td><strong>时间 / 命</strong></td>
+            <td>整局最核心的底层标尺（打工卖时间，花钱买时间）</td>
+            <td>延班、自己跑代购都会把自由时间压榨干，最后在结算时直接影响好结局判定。</td>
+          </tr>
+          <tr>
+            <td><strong>印象 / 关系</strong></td>
+            <td>店长印象与日常社交维系</td>
+            <td>只顾着自己休息或频繁推脱，会影响排班机会和部分事件的触发。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        在具体定价上，我参考了自己在日本真实的房租和打工时薪，但刻意把游戏里的时薪设得比现实略低一些——如果按真实时薪算，玩家前几天就能攒够安全线，后半周的资源紧迫感和选择纠结就会失效。
+      </p>
+
+      <div class="fig-pair">
+        <figure>
+          <img src="assets/01-shift.png" alt="17:00 排班界面与顶部状态栏" />
+          <figcaption>17:00 排班界面：顶部状态栏会持续显示当前的命、体力、印象与待入账。</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/05-trainline.png" alt="22:00 赶末班车界面" />
+          <figcaption>22:00 终电选择：继续延班能多赚现金，但会直接赌上末班车和剩余体力。</figcaption>
+        </figure>
+      </div>
+
+      <h2 id="details">三、几个我最花心思的设计</h2>
+
+      <h3>1. 代购的「自己跑」vs「派给学妹（抽成 25%）」</h3>
+      <p>
+        接代购单时，玩家有两个选择：自己亲手打节奏音符赚全款，或者让学妹自动代打、分出 25% 的抽成。这个 <strong>25%</strong> 不是拍脑袋定的，而是我用模拟器跑了很多遍流程测出来的——抽成 10% 时，玩家无脑外包就能轻松进好结局，难度太低；抽成 50% 时，外包几乎亏本，难度又太高；反复测下来，25% 刚好卡在一个让人纠结、但整体难度正好的位置。
+      </p>
+
+      <div class="fig-pair">
+        <figure>
+          <img src="assets/03-rhythm.png" alt="代购自己跑音游界面" />
+          <figcaption>自己跑代购：亲手打完音符拿全款，但消耗体力和时间。</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/04-pass.png" alt="代购派给学妹自动打界面" />
+          <figcaption>派给学妹：同样谱面自动完成，分出 25% 抽成换自己的精力。</figcaption>
+        </figure>
+      </div>
+
+      <h3>2. 为了事件卡的现实感，专门去店里拍实物参考</h3>
+      <p>
+        日常事件卡一开始做得非常简陋。为了让玩家点开卡片时更有在日本生活的代入感，很多事件卡的文案和卡面都是我亲自盯着一版版改的。比如里面有一张<strong>「百元店·除臭盒」</strong>的事件，我专门跑去店里实地拍了除臭盒的照片作为参考，就是希望这些生活琐事看起来像真的，而不是干巴巴的文字选项。
+      </p>
+
+      <div class="card-art-grid">
+        <div class="card-art-item featured">
+          <img src="assets/E01.png" onerror="this.onerror=null;this.src='assets/events/E01.png';" alt="百元店·除臭盒事件卡插画" />
+          <div class="card-art-title">百元店·除臭盒（实地拍照参考）</div>
+          <p class="card-art-desc">阴雨天玄关鞋柜返潮，路过百元店顺手拿一颗 ¥110 的除臭盒。</p>
+        </div>
+        <div class="card-art-item">
+          <img src="assets/E02.png" onerror="this.onerror=null;this.src='assets/events/E02.png';" alt="汇率心痛事件卡插画" />
+          <div class="card-art-title">汇率心痛</div>
+          <p class="card-art-desc">深夜躺平刷到国内 15 元的奶茶，下意识折算成 ¥300、20 分钟工时。</p>
+        </div>
+        <div class="card-art-item">
+          <img src="assets/ENC-06.png" onerror="this.onerror=null;this.src='assets/events/ENC-06.png';" alt="超市临期便当事件卡插画" />
+          <div class="card-art-title">超市临期便当</div>
+          <p class="card-art-desc">22:20 超市半价便当（¥180 → ¥90），把今晚和明天午饭塞进同一袋。</p>
+        </div>
+        <div class="card-art-item">
+          <img src="assets/W14.png" onerror="this.onerror=null;this.src='assets/events/W14.png';" alt="打印店的论文事件卡插画" />
+          <div class="card-art-title">打印店的论文</div>
+          <p class="card-art-desc">便利店自助打印黑白 A4，还差 38 页课程报告要在明早八点前交。</p>
+        </div>
+      </div>
+
+      <figure>
+        <img src="assets/06-event.png" alt="日常事件卡双栏选项界面截图" />
+        <figcaption>日常事件卡实际交互界面：选项按当前是否付得起成本分成左右两栏，直观看到每个选择要付出的代价。</figcaption>
+      </figure>
+
+      <h3>3. 结局结算页的“差哪一条”提示</h3>
+      <p>
+        九格结局结算时，界面上方会直接提示玩家距离好结局还差哪一条条件。因为《命价》单局流程不长，如果第一遍打完只给一个结局名字，玩家可能根本不知道后面还有别的分支；把差哪一条直接亮出来，玩家就更容易产生“我知道下一把该怎么调了”的想法，更有动力去收集全结局。
+      </p>
+
+      <figure>
+        <img src="assets/08-ending.png" alt="九格结局结算界面" />
+        <figcaption>结局结算页：九格结局只点亮当前达成的一格，顶部直接提示距离好结局还差哪一条。</figcaption>
+      </figure>
+
+      <h2 id="balance">四、数值测试与开发中的四次改动</h2>
+
+      <h3>1. 删掉低体力时的「休息一下」按钮</h3>
+      <p>
+        早期版本里，体力低的时候会出现一个「休息一下」的回血按钮。但实际放进数值体系里看，这个按钮把体力的消耗成本搞乱了——玩家只要先透支再点休息就能回血，原本围绕体力管理设计的取舍直接失效。为了不让数值崩坏，最后干脆把这个按钮删掉了。
+      </p>
+
+      <h3>2. 用模拟器测试好结局的可达率</h3>
+      <p>
+        做这类偏文字和资源管理的小游戏，我最担心的是数值太苛刻，让玩家玩完一周产生很强的挫败感。我希望好结局（H 结局）是<strong>有难度、但一直在可控范围内</strong>的，而不是纯靠运气。单靠人工手打很难测出整体分布，所以我让 AI 帮我写了一个数值模拟器，用来批量跑不同玩法策略下好结局的可达率，作为调参的参考。
+      </p>
+
+      <h3>3. 靠反复手打，揪出模拟器里的隐藏 Bug</h3>
+      <p>
+        有一次把寿司店 90 秒内的订单数加到 16 单后，模拟器跑出来全勤七天的好结局概率暴跌。我一开始以为是难度调高生效了，但自己反复手打测试了很多遍，直觉觉得实际手感根本不可能是模拟器算出来的那个概率。
+      </p>
+      <div class="callout">
+        我让 AI 对模拟器做了自检，最后才查出来问题不在配盘，而在事件结算逻辑：模拟器在班内事件里永远默认选第一项——也就是“吃打烊剩食（扣尊严、回体力）”，全勤一周连扣七次尊严，直接把好结局卡死了。修完这个逻辑错误后，模拟器的数据才终于和我的真实试玩手感对上。
+      </div>
+
+      <figure>
+        <img src="assets/02-plating.png" alt="寿司店配盘界面" />
+        <figcaption>寿司店配盘界面：90 秒内处理 16 个订单，底部实时显示剩余时间、连击与满足度。</figcaption>
+      </figure>
+
+      <h3>4. 主动砍掉 4 条周目随机词条</h3>
+      <p>
+        原本计划里还写了 4 条周目随机事件（比如祝日连排收入加成、排班工时收紧、汇率波动、部活会费上涨）。但后来评估了一下，一方面是个人开发的时间和成本不够，另一方面基础版本的数值本身就已经很难平衡了，再把这些随机波动加进来，数值会更难算清。与其做一堆容易把平衡搅乱的半成品，不如干脆全部砍掉，先把基础一周的体验做稳。
+      </p>
+
+      <h2 id="limits">五、目前的不足与后续设想</h2>
+      <ul>
+        <li><strong>数值体系还能更精细：</strong>目前主要保证了主线一周和核心结局的可达率，像周末特殊排班、代购抽成比例这些细节，如果继续迭代还需要更细致的平衡测试。</li>
+        <li><strong>首局上手时的信息密度偏高：</strong>界面上同时要盯现金、体力、尊严、时间等多项数值，再加上事件卡的成本分栏，第一次玩的前两天容易觉得信息量偏大，后续可以把前两天的引导节奏拆得更平滑一些。</li>
+        <li><strong>完整版扩充方向：</strong>如果继续往完整游戏推进，我不想把它做成纯数值堆砌的文字小品，而是计划增加更多生活场景与 NPC 互动线，并融入一些带日本怪异日常氛围的轻度解谜内容。</li>
+      </ul>
+
+      <div class="cta-bar">
+        <a href="../index.html" class="btn-primary">打开网页试玩 →</a>
+        <a href="index.html">返回展示页</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <div>王照鑫 · 2026</div>
+    <div>
+      <a href="index.html">展示页</a> ·
+      <a href="https://github.com/wzx1506016922" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="mailto:1506016922@qq.com">1506016922@qq.com</a>
+    </div>
+  </footer>
+
+</body>
+</html>
